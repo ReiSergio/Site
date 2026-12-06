@@ -5,270 +5,362 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Last Frontier – Support the Project</title>
 <link rel="icon" href="tlf_circular.png">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #e6f1ff;
-    --muted: #a9c3dd;
-    --magenta: #ff7fd0;
-    --magenta-deep: #a2447b;
-    --cyan: #5fd4ff;
-    --green: #7dffb3;
-    --panel: rgba(8, 6, 20, 0.58);
-    --line: rgba(162, 68, 123, 0.75);
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: dark;
+    --base: #10191b;
+    --surface: #182527;
+    --ink: #f5f2e7;
+    --muted: #b6c4c0;
+    --line: #405453;
+    --cyan: #43c8ef;
+    --purple: #914f89;
+    --purple-hover: #783d71;
+    --pink: #e58ac7;
+    --pink-muted: #aa628f;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Barlow", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+    --page-width: 1160px;
+    --gutter: clamp(18px, 5vw, 56px);
   }
+
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+
   body {
-    margin: 0;
     min-height: 100vh;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    font-family: 'Orbitron', system-ui, sans-serif;
+    background: var(--base);
     color: var(--ink);
-    background: #0a0816 url("background2.jpg") no-repeat center center fixed;
-    background-size: cover;
+    font-family: var(--body);
   }
-  body::before {
-    content: "";
-    position: fixed; inset: 0; z-index: -1;
-    background:
-      radial-gradient(circle at 15% 15%, rgba(162, 68, 123, .32), transparent 55%),
-      radial-gradient(circle at 85% 80%, rgba(0, 200, 255, .18), transparent 55%),
-      linear-gradient(180deg, rgba(5, 4, 14, .55), rgba(5, 4, 14, .8));
-  }
+
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
-  /* Header */
-  header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px clamp(18px, 4vw, 45px);
-    background: rgba(0, 0, 0, .45);
+  .site-header {
+    background: #101719;
     border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 0 20px rgba(162, 68, 123, .45);
-    position: sticky; top: 0; z-index: 10;
   }
-  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-  .brand img { width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 14px var(--magenta-deep); }
-  .brand span { font-weight: 700; font-size: 15px; letter-spacing: .06em; }
+
+  .header-inner,
+  .hero-inner,
+  .methods {
+    width: 100%;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .header-inner {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand,
+  .site-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 700 1.15rem/1 var(--display);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .brand img, .site-footer img { border-radius: 50%; flex: none; }
+
   .discord {
-    font-size: 14px; font-weight: 600; text-decoration: none;
-    color: var(--magenta);
-    padding: 10px 18px; border-radius: 10px;
-    border: 1px solid var(--line);
-    transition: box-shadow .25s, background .25s;
+    padding: 9px 16px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font: 700 .9rem/1.2 var(--body);
+    letter-spacing: .08em;
+    text-decoration: none;
+    text-transform: uppercase;
   }
-  .discord:hover { background: rgba(255, 127, 208, .12); box-shadow: 0 0 18px rgba(255, 127, 208, .5); }
 
-  /* Hero */
-  .hero { text-align: center; padding: clamp(40px, 8vw, 90px) 20px 34px; }
+  .discord:hover { background: var(--cyan); color: var(--base); }
+
+  main { flex: 1; }
+
+  .hero {
+    background:
+      linear-gradient(0deg, var(--base), transparent 49%),
+      linear-gradient(90deg, rgba(10, 19, 21, .94), rgba(10, 19, 21, .70) 38%, rgba(10, 19, 21, .16) 82%),
+      url("background2.jpg") center 48% / cover no-repeat;
+  }
+
+  .hero-inner {
+    padding-block: clamp(70px, 10vw, 132px) clamp(58px, 8vw, 102px);
+  }
+
   .hero h1 {
-    margin: 0 auto 18px;
-    font-size: clamp(30px, 6vw, 58px);
-    font-weight: 900;
-    line-height: 1.1;
-    color: #ffb3ef;
-    text-shadow: 0 0 22px rgba(255, 127, 208, .65), 0 0 60px rgba(162, 68, 123, .6);
-    animation: hero-in 1s ease-out both;
-  }
-  .hero p {
-    margin: 0 auto;
-    max-width: 58ch;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: clamp(15px, 2vw, 18px);
-    line-height: 1.7;
-    color: var(--muted);
-  }
-  @keyframes hero-in {
-    from { opacity: 0; letter-spacing: .12em; filter: blur(6px); }
-    to   { opacity: 1; letter-spacing: 0;     filter: blur(0); }
+    max-width: 10ch;
+    margin: 0;
+    font: 800 clamp(3.2rem, 8vw, 7rem)/.87 var(--display);
+    letter-spacing: -.025em;
+    text-transform: uppercase;
   }
 
-  /* Layout */
-  main {
-    flex: 1;
-    width: 100%; max-width: 1120px;
-    margin: 0 auto;
-    padding: 10px 20px 60px;
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 28px;
-    align-items: start;
+  .hero p {
+    max-width: 42ch;
+    margin: 22px 0 0;
+    color: var(--ink);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.55;
   }
-  @media (max-width: 880px) { main { grid-template-columns: 1fr; } }
+
+  .hero-inner::before {
+    content: "";
+    display: block;
+    width: 68px;
+    height: 7px;
+    margin-bottom: 20px;
+    background: repeating-linear-gradient(130deg, var(--cyan) 0 9px, transparent 9px 13px);
+  }
+
+  .methods {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+    padding-bottom: clamp(36px, 6vw, 78px);
+  }
 
   .panel {
-    padding: clamp(20px, 3vw, 32px);
-    border-radius: 22px;
-    background: var(--panel);
+    --accent: var(--cyan);
+    padding: clamp(16px, 3vw, 26px);
     border: 1px solid var(--line);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 0 28px rgba(162, 68, 123, .4);
+    border-top: 3px solid var(--accent);
+    background:
+      linear-gradient(135deg, transparent 0 47%, var(--accent) 49% 53%, transparent 55%) top right / 16px 16px no-repeat,
+      var(--surface);
   }
-  .panel > h2 { margin: 0 0 6px; font-size: 22px; color: var(--magenta); }
-  .panel > .sub {
-    margin: 0 0 22px;
-    font-family: system-ui, sans-serif; font-size: 14px; color: var(--muted);
-  }
-  .panel.cyan { border-color: rgba(95, 212, 255, .55); box-shadow: 0 0 28px rgba(0, 169, 255, .25); }
-  .panel.cyan > h2 { color: var(--cyan); }
 
-  /* Items */
+  .panel h2 {
+    margin: 0 0 5px;
+    color: var(--cyan);
+    font: 700 clamp(1.85rem, 4vw, 2.45rem)/1 var(--display);
+    letter-spacing: .035em;
+    text-transform: uppercase;
+  }
+
+  .sub, .note {
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.45;
+  }
+
+  .sub { margin-bottom: 20px; }
+
   .item {
-    padding: 16px 18px;
-    margin-top: 12px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .045);
-    border: 1px solid rgba(162, 68, 123, .5);
-    transition: border-color .25s, box-shadow .25s;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--pink-muted);
+    background: #202f31;
   }
-  .item:hover { border-color: var(--magenta); box-shadow: 0 0 22px rgba(162, 68, 123, .55); }
-  .cyan .item { border-color: rgba(95, 212, 255, .35); }
-  .cyan .item:hover { border-color: var(--cyan); box-shadow: 0 0 22px rgba(0, 169, 255, .4); }
 
-  .item-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .item h3 { margin: 0; font-size: 15px; font-weight: 700; }
-  .tag {
-    font-size: 11px; padding: 4px 10px; border-radius: 99px;
-    border: 1px solid currentColor; color: var(--muted);
+  .item + .item { margin-top: 10px; }
+  .item:not(.off):focus-within, .item:not(.off):hover { border-left-color: var(--pink); }
+  .item.off { border-style: dashed; background: transparent; }
+
+  .item-head, .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
   }
+
+  .item-head { justify-content: space-between; }
+
+  .item h3 {
+    margin: 0;
+    font: 700 1.25rem/1.1 var(--display);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .tag {
+    padding: 4px 7px;
+    border: 1px solid #617573;
+    color: var(--muted);
+    font: 500 .72rem/1 var(--mono);
+  }
+
   .addr {
-    margin: 12px 0 0;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, .35);
-    font-family: var(--mono); font-size: 13px; line-height: 1.5;
-    color: #d8e8ff;
-    word-break: break-all;
+    margin: 10px 0 0;
+    padding: 9px 10px;
+    background: #101a1c;
+    color: var(--ink);
+    font: 400 .8rem/1.5 var(--mono);
+    overflow-wrap: anywhere;
     user-select: all;
   }
 
+  .row { margin-top: 10px; }
+  .row .btn { margin-left: auto; }
+  .item > .note { margin-top: 10px; }
+
   .btn {
-    font: inherit; font-size: 13px; font-weight: 600;
-    color: #fff; cursor: pointer; text-decoration: none;
-    padding: 9px 16px; border-radius: 10px; border: 0;
-    background: rgba(162, 68, 123, .8);
-    box-shadow: 0 0 14px rgba(162, 68, 123, .6);
-    transition: transform .2s, box-shadow .2s, background .2s;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 18px 8px 12px;
+    border: 0;
+    color: #fff;
+    background:
+      linear-gradient(135deg, transparent 49%, #202f31 51%) bottom right / 9px 9px no-repeat,
+      var(--purple);
+    font: 700 .82rem/1.2 var(--body);
+    letter-spacing: .045em;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
   }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 0 24px rgba(255, 127, 208, .7); }
-  .btn.blue { background: rgba(0, 150, 230, .7); box-shadow: 0 0 14px rgba(0, 169, 255, .6); }
-  .btn.blue:hover { box-shadow: 0 0 24px rgba(0, 169, 255, .95); }
-  .btn.done { background: rgba(40, 170, 105, .85); box-shadow: 0 0 18px rgba(125, 255, 179, .6); }
-  .btn[disabled] { cursor: not-allowed; opacity: .45; box-shadow: none; transform: none; }
 
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
-  .item.off { opacity: .7; border-style: dashed; }
-  .item.off:hover { border-color: rgba(162, 68, 123, .5); box-shadow: none; }
-  .note { margin: 10px 0 0; font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); }
+  .btn:hover { background-color: var(--purple-hover); }
+  .btn.done { background-color: var(--cyan); color: var(--base); }
+  .btn:disabled {
+    padding-right: 12px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
 
-  /* Footer */
-  footer {
-    padding: 26px 20px;
-    text-align: center;
-    background: rgba(3, 48, 48, .3);
+  .site-footer {
+    justify-content: center;
+    padding: 20px var(--gutter);
     border-top: 1px solid var(--line);
-    backdrop-filter: blur(10px);
+    background: #101719;
+    color: var(--muted);
   }
-  footer img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 12px var(--magenta-deep); }
-  footer p { margin: 8px 0 0; font-size: 13px; letter-spacing: .08em; color: #c9f1ff; }
 
-  /* Toast */
   #toast {
-    position: fixed; left: 50%; bottom: 28px;
-    transform: translate(-50%, 30px);
-    padding: 12px 22px; border-radius: 12px;
-    background: rgba(10, 30, 22, .92); border: 1px solid var(--green); color: var(--green);
-    font-size: 13px; opacity: 0; pointer-events: none;
-    transition: opacity .25s, transform .25s; z-index: 50;
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 1;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    transform: translate(-50%, 8px);
+    border: 1px solid var(--cyan);
+    background: var(--base);
+    color: var(--cyan);
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
   }
-  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  #toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  @media (max-width: 720px) {
+    .hero {
+      background:
+        linear-gradient(0deg, var(--base), rgba(10, 19, 21, .39) 58%),
+        linear-gradient(90deg, rgba(10, 19, 21, .80), rgba(10, 19, 21, .32)),
+        url("background2.jpg") 65% center / cover no-repeat;
+    }
+
+    .methods { grid-template-columns: minmax(0, 1fr); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    #toast { transition: none; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <a class="brand">
-    <img src="tlf_circular.png" alt="">
-    <span>The Last Frontier</span>
-  </a>
-  <a class="discord" href="https://discord.gg/mYn57emhGG" target="_blank" rel="noopener">Discord</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <img src="tlf_circular.png" width="38" height="38" alt="">
+      <span>The Last Frontier</span>
+    </div>
+    <a class="discord" href="https://discord.gg/mYn57emhGG" target="_blank" rel="noopener">Discord</a>
+  </div>
 </header>
 
-<section class="hero">
-  <h1>Support the Project</h1>
-  <p>Your contribution fuels development. Thank you for standing with us on the Last Frontier.</p>
-</section>
-
 <main>
-  <!-- Crypto -->
-  <section class="panel" aria-labelledby="crypto-title">
-    <h2 id="crypto-title">Crypto</h2>
-    <p class="sub">Check the network before you send. Funds sent on the wrong network are lost.</p>
-
-    <div class="item">
-      <div class="item-head"><h3>USDC / USDT</h3><span class="tag">BEP-20</span></div>
-      <p class="addr" id="w1">0xb3e154381e6085778e51b6ce26f8e728bfb9882c</p>
-      <div class="row"><span></span><button class="btn" data-copy="w1">Copy address</button></div>
-    </div>
-
-    <div class="item">
-      <div class="item-head"><h3>USDC / USDT</h3><span class="tag">Aptos</span></div>
-      <p class="addr" id="w2">0x88107d8099c5990c0a5d2dadd6cc38a923e1e8974b397da085cd1f9067b8cf96</p>
-      <div class="row"><span></span><button class="btn" data-copy="w2">Copy address</button></div>
-    </div>
-
-    <div class="item">
-      <div class="item-head"><h3>USDT / TRX</h3><span class="tag">TRC-20</span></div>
-      <p class="addr" id="w3">TS4c1GfJwTEbMqystjLicxew4tFLppcL8p</p>
-      <div class="row"><span></span><button class="btn" data-copy="w3">Copy address</button></div>
-    </div>
-
-    <div class="item">
-      <div class="item-head"><h3>Bitcoin</h3><span class="tag">BTC</span></div>
-      <p class="addr" id="w4">1Ftn1N8a8zDmBMn32GgGiFDC5CQgZjsonx</p>
-      <div class="row"><span></span><button class="btn" data-copy="w4">Copy address</button></div>
+  <section class="hero" aria-labelledby="support-title">
+    <div class="hero-inner">
+      <h1 id="support-title">Support the Project</h1>
+      <p>Your contribution fuels development. Thank you for standing with us on the Last Frontier.</p>
     </div>
   </section>
 
-  <!-- Other methods -->
-  <section class="panel cyan" aria-labelledby="other-title">
-    <h2 id="other-title">Other methods</h2>
-    <p class="sub">Card and wallet options.</p>
+  <div class="methods">
+    <!-- Crypto -->
+    <section class="panel" aria-labelledby="crypto-title">
+      <h2 id="crypto-title">Crypto</h2>
+      <p class="sub">Check the network before you send. Funds sent on the wrong network are lost.</p>
 
-    <div class="item">
-      <div class="item-head"><h3>Cash App</h3></div>
-      <div class="row">
-        <span class="note" style="margin:0">$TheLastFrontier2</span>
-        <a class="btn blue" href="https://cash.app/$TheLastFrontier2?qr=1" target="_blank" rel="noopener">Open Cash App</a>
+      <div class="item">
+        <div class="item-head"><h3>USDC / USDT</h3><span class="tag">BEP-20</span></div>
+        <p class="addr" id="w1">0xb3e154381e6085778e51b6ce26f8e728bfb9882c</p>
+        <div class="row"><button class="btn" data-copy="w1">Copy address</button></div>
       </div>
-    </div>
 
-    <div class="item">
-      <div class="item-head"><h3>YooMoney</h3><span class="tag">RU only</span></div>
-      <p class="addr" id="w5">4100119541732022</p>
-      <div class="row"><span></span><button class="btn blue" data-copy="w5">Copy number</button></div>
-    </div>
+      <div class="item">
+        <div class="item-head"><h3>USDC / USDT</h3><span class="tag">Aptos</span></div>
+        <p class="addr" id="w2">0x88107d8099c5990c0a5d2dadd6cc38a923e1e8974b397da085cd1f9067b8cf96</p>
+        <div class="row"><button class="btn" data-copy="w2">Copy address</button></div>
+      </div>
 
-    <div class="item off">
-      <div class="item-head"><h3>DonationAlerts</h3><span class="tag">Unavailable</span></div>
-      <p class="note">Banned by Yager. This option is disabled.</p>
-      <div class="row"><span></span><button class="btn blue" disabled>Disabled</button></div>
-    </div>
-  </section>
+      <div class="item">
+        <div class="item-head"><h3>USDT / TRX</h3><span class="tag">TRC-20</span></div>
+        <p class="addr" id="w3">TS4c1GfJwTEbMqystjLicxew4tFLppcL8p</p>
+        <div class="row"><button class="btn" data-copy="w3">Copy address</button></div>
+      </div>
+
+      <div class="item">
+        <div class="item-head"><h3>Bitcoin</h3><span class="tag">BTC</span></div>
+        <p class="addr" id="w4">1Ftn1N8a8zDmBMn32GgGiFDC5CQgZjsonx</p>
+        <div class="row"><button class="btn" data-copy="w4">Copy address</button></div>
+      </div>
+    </section>
+
+    <!-- Other methods -->
+    <section class="panel" aria-labelledby="other-title">
+      <h2 id="other-title">Other methods</h2>
+      <p class="sub">Card and wallet options.</p>
+
+      <div class="item">
+        <div class="item-head"><h3>Cash App</h3></div>
+        <div class="row">
+          <span class="note">$TheLastFrontier2</span>
+          <a class="btn" href="https://cash.app/$TheLastFrontier2?qr=1" target="_blank" rel="noopener">Open Cash App</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-head"><h3>YooMoney</h3><span class="tag">RU only</span></div>
+        <p class="addr" id="w5">4100119541732022</p>
+        <div class="row"><button class="btn" data-copy="w5">Copy number</button></div>
+      </div>
+
+      <div class="item off">
+        <div class="item-head"><h3>DonationAlerts</h3><span class="tag">Unavailable</span></div>
+        <p class="note">Banned by Yager. This option is disabled.</p>
+        <div class="row"><button class="btn" disabled>Disabled</button></div>
+      </div>
+    </section>
+  </div>
 </main>
 
-<footer>
-  <img src="tlf_circular.png" alt="The Last Frontier">
-  <p>THE LAST FRONTIER</p>
+<footer class="site-footer">
+  <img src="tlf_circular.png" width="30" height="30" alt="">
+  <span>The Last Frontier</span>
 </footer>
 
 <div id="toast" role="status" aria-live="polite">Copied to clipboard</div>
